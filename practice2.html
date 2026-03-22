@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Practice 2 - CSS Font Control</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #C1A3A3;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #F3C5C5;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    h1 {
+      text-align: center;
+      color: #694E4E;
+      margin-bottom: 25px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 25px;
+    }
+
+    #paragraphBox {
+      padding: 20px;
+      border: 4px solid black;
+      border-radius: 8px;
+      color: black;
+      line-height: 1.8;
+      font-size: 18px;
+      background-color: #FFEAEA;
+    }
+
+    .controls {
+      background: #FBEFEF;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .controls h2 {
+      margin-top: 0;
+      color: #694E4E;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      font-size: 15px;
+    }
+
+    button {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px;
+      background-color: #C1A3A3;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #694E4E;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #444;
+    }
+
+  </style>
+  <script>
+    function changeStyle() {
+      let textR = document.getElementById("textR").value || 0;
+      let textG = document.getElementById("textG").value || 0;
+      let textB = document.getElementById("textB").value || 0;
+
+      let borderR = document.getElementById("borderR").value || 0;
+      let borderG = document.getElementById("borderG").value || 0;
+      let borderB = document.getElementById("borderB").value || 0;
+
+      let borderWidth = document.getElementById("borderWidth").value || 1;
+
+      let paragraph = document.getElementById("paragraphBox");
+
+      paragraph.style.color = `rgb(${textR}, ${textG}, ${textB})`;
+      paragraph.style.borderColor = "rgb(" + borderR + "," + borderG + "," + borderB + ")";
+      paragraph.style.borderWidth = borderWidth + "px";
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Practice 2: CSS Font Control</h1>
+
+    <div class="layout">
+      <div id="paragraphBox">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sed nisi nec
+        lorem commodo feugiat. Nulla facilisi. Praesent non massa nec justo luctus
+        faucibus. Donec eget tincidunt libero. Suspendisse potenti. Aenean sodales,
+        magna vel interdum gravida, metus ligula convallis nibh, sed porttitor orci
+        erat a justo.
+      </div>
+
+      <div class="controls">
+        <h2>Style Controls</h2>
+
+        <label>Text Color - Red:</label>
+        <input type="number" id="textR" min="0" max="255" value="0">
+
+        <label>Text Color - Green:</label>
+        <input type="number" id="textG" min="0" max="255" value="0">
+
+        <label>Text Color - Blue:</label>
+        <input type="number" id="textB" min="0" max="255" value="0">
+
+        <label>Border Color - Red:</label>
+        <input type="number" id="borderR" min="0" max="255" value="0">
+
+        <label>Border Color - Green:</label>
+        <input type="number" id="borderG" min="0" max="255" value="0">
+
+        <label>Border Color - Blue:</label>
+        <input type="number" id="borderB" min="0" max="255" value="0">
+
+        <label>Border Width (px):</label>
+        <input type="number" id="borderWidth" min="1" value="4">
+
+        <button onclick="changeStyle()">Apply Style</button>
+
+        <p class="note">
+          Enter RGB values from 0 to 255 and choose the border width.
+        </p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

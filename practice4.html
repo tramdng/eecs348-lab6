@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multiplication Table</title>
+    <style>
+        table {
+            border-collapse: collapse;
+        }
+        td, th {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Multiplication Table</h2>
+
+<form method="post">
+    Enter a number: 
+    <input type="number" name="number" required>
+    <input type="submit" value="Generate">
+</form>
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $n = $_POST["number"];
+
+    echo "<table>";
+
+    // First row (column indexes)
+    echo "<tr>";
+    echo "<th>x</th>";
+    for ($i = 1; $i <= $n; $i++) {
+        echo "<th>$i</th>";
+    }
+    echo "</tr>";
+
+    // Table body
+    for ($row = 1; $row <= $n; $row++) {
+        echo "<tr>";
+
+        // Row index
+        echo "<th>$row</th>";
+
+        for ($col = 1; $col <= $n; $col++) {
+            $result = $row * $col;
+            echo "<td>$result</td>";
+        }
+
+        echo "</tr>";
+    }
+
+    echo "</table>";
+}
+?>
+
+</body>
+</html>

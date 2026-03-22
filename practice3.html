@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice 3 - Password Verification</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #C1A3A3;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 60px auto;
+      background: #F3C5C5;
+      padding: 30px;
+      border-radius: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #694E4E;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 22px;
+      width: 100%;
+      padding: 12px;
+      background-color: #886F6F;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #694E4E;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+
+  <script>
+    function verifyPassword() {
+      let password1 = document.getElementById("password1").value;
+      let password2 = document.getElementById("password2").value;
+
+      if (password1.length < 8) {
+        alert("Password must be at least 8 characters long.");
+      }
+      else if (password1 !== password2) {
+        alert("Passwords do not match.");
+      }
+      else {
+        alert("Passwords match.");
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h1>Password Verification</h1>
+
+    <label for="password1">Enter Password:</label>
+    <input type="password" id="password1" />
+
+    <label for="password2">Re-enter Password:</label>
+    <input type="password" id="password2" />
+
+    <button onclick="verifyPassword()">Verify Password</button>
+
+    <p class="note">
+      Password must be at least 8 characters long.
+    </p>
+  </div>
+</body>
+</html>
